@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Proposal — Smile Maker & Asad</title>
+  <style>
+    :root{--bg:#ffeef3;--card:#fff;--accent:#ff5c8a;--text:#6b1020}
+    *{box-sizing:border-box;font-family:'Segoe UI', Tahoma, sans-serif}
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--text)}
+    .app{height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .page{width:100%;max-width:420px;height:80vh;background:var(--card);border-radius:20px;box-shadow:0 12px 30px rgba(107,16,32,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;gap:18px;transition:transform .35s ease,opacity .35s ease;}
+    .hidden{opacity:0;transform:translateY(10px);pointer-events:none;position:absolute}
+    h1{margin:0;font-size:24px}
+    p.big{font-size:20px;margin:0;text-align:center}
+    .btns{display:flex;gap:14px;margin-top:12px}
+    button{cursor:pointer;border:0;padding:12px 22px;border-radius:12px;font-weight:700}
+    .yes{background:linear-gradient(90deg,#ff6f97,#ff4c82);color:white}
+    .no{background:transparent;border:1px solid rgba(107,16,32,0.08);color:var(--text)}
+    .small{font-size:13px;color:rgba(107,16,32,0.55)}
+    .nav{position:absolute;left:18px;top:18px;font-size:13px;color:var(--text);opacity:.8}
+    .heart{font-size:36px}
+    footer{position:absolute;bottom:12px;font-size:12px;color:rgba(107,16,32,0.35)}
+    .page-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="page-splash" class="page page-inner">
+      <div class="nav">Open the app</div>
+      <h1>ایک خاص پیغام</h1>
+      <p class="big">اوپن کریں — پھر ہر صفحہ پر Yes / No آئیں گے</p>
+      <div class="btns">
+        <button class="yes" data-to="q1">Open</button>
+      </div>
+      <footer>Design by ChatGPT</footer>
+    </div>
+
+    <div id="q1" class="page page-inner hidden">
+      <div class="nav">صفحہ 1</div>
+      <p class="big">Yes or No</p>
+      <div class="btns">
+        <button class="yes" data-to="s1_yes">Yes</button>
+        <button class="no" data-to="s1_no">No</button>
+      </div>
+      <p class="small">ہر بٹن آپ کو اگلے صفحہ پر لے جاتا ہے</p>
+    </div>
+
+    <div id="s1_yes" class="page page-inner hidden">
+      <div class="nav">صفحہ 2</div>
+      <div class="heart">💖</div>
+      <p class="big">I love you so much Smile Maker</p>
+      <div class="btns">
+        <button class="yes" data-to="s2">Yes</button>
+        <button class="no" data-to="s2">No</button>
+      </div>
+      <p class="small">اگر Yes پر کلک کریں تو اگلا پیج کھلے گا</p>
+    </div>
+
+    <div id="s1_no" class="page page-inner hidden">
+      <div class="nav">صفحہ 2</div>
+      <p class="big">mre jaan ho ap yes or not to formality ha</p>
+      <div class="btns">
+        <button class="yes" data-to="s2">Yes</button>
+        <button class="no" data-to="s2">No</button>
+      </div>
+      <p class="small">یہ بھی اگلے مرحلے تک لے جاتا ہے</p>
+    </div>
+
+    <div id="s2" class="page page-inner hidden">
+      <div class="nav">صفحہ 3</div>
+      <div class="heart">♥</div>
+      <p class="big">Asad jaan Smile Maker</p>
+      <div class="btns">
+        <button class="yes" data-to="s3">Yes</button>
+        <button class="no" data-to="q1">No (Back to start)</button>
+      </div>
+      <p class="small">Yes پر اگلا پیج کھلے گا</p>
+    </div>
+
+    <div id="s3" class="page page-inner hidden">
+      <div class="nav">صفحہ 4</div>
+      <p class="big">ap mujhy dill sy husband manti ho</p>
+      <div class="btns">
+        <button class="yes" data-to="final">Yes</button>
+        <button class="no" data-to="q1">No (شروع کریں)</button>
+      </div>
+      <p class="small">یہ سوال بہت اہم ہے — Yes پر خوشخبری آتی ہے</p>
+    </div>
+
+    <div id="final" class="page page-inner hidden">
+      <div class="nav">مبارکباد</div>
+      <div style="font-size:48px">💍</div>
+      <p class="big">Ap ko Asad k sath Nikkah Mubarak ho</p>
+      <div class="btns">
+        <button class="yes" id="restart">دوبارہ کریں</button>
+      </div>
+      <p class="small">دوستوں کے ساتھ شیئر کریں 🎉</p>
+    </div>
+  </div>
+
+  <script>
+    const pages = Array.from(document.querySelectorAll('.page'));
+    function show(id){
+      pages.forEach(p=>{ if(p.id===id){ p.classList.remove('hidden'); } else p.classList.add('hidden'); });
+      window.scrollTo(0,0);
+    }
+    pages.forEach(p=>{ if(!p.id.startsWith('page-splash')) p.classList.add('hidden'); });
+    document.querySelectorAll('button[data-to]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const to = btn.getAttribute('data-to');
+        show(to);
+      });
+    });
+    document.getElementById('restart').addEventListener('click', ()=> show('q1'));
+  </script>
+</body>
+</html>
